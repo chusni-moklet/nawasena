@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nawasena – Gameboard AR Kebudayaan Indonesia</title>
+  <meta name="description" content="Nawasena adalah gameboard inovatif dengan teknologi Augmented Reality untuk mengenal dan melestarikan kebudayaan Indonesia. Peserta FIKSI 2026." />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Particle canvas */
+    #particles { position: absolute; inset: 0; pointer-events: none; }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="#" class="nav-logo">
+    <img src="img/logo.png" alt="Nawasena Logo" onerror="this.style.display='none'" />
+    <span>NAWASENA</span>
+  </a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#tentang">Tentang</a></li>
+    <li><a href="#fitur">Fitur</a></li>
+    <li><a href="#galeri">Galeri</a></li>
+    <li><a href="#lomba">FIKSI 2026</a></li>
+    <li><a href="#kontak">Kontak</a></li>
+  </ul>
+  <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg-pattern"></div>
+  <canvas id="particles"></canvas>
+
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-badge">
+        <span></span>
+        FIKSI 2026 · Seni Rupa dan Desain
+      </div>
+      <p class="hero-subtitle" id="hero-subtitle">Gameboard Augmented Reality</p>
+      <h1 class="hero-title">
+        <span class="highlight" id="hero-title">NAWASENA</span>
+        <span id="hero-tagline">Jelajahi Budaya Nusantara</span>
+      </h1>
+      <p class="hero-desc" id="hero-desc">
+        Nawasena menghadirkan pengalaman belajar kebudayaan Indonesia yang imersif melalui teknologi Augmented Reality. Mainkan, pelajari, dan lestarikan warisan leluhur dalam satu papan permainan.
+      </p>
+      <div class="hero-buttons">
+        <a href="#tentang" class="btn-primary">
+          ✦ Jelajahi Sekarang
+        </a>
+        <a href="#fitur" class="btn-secondary">
+          ▶ Lihat Fitur AR
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-ring"></div>
+      <div class="hero-ring"></div>
+      <div class="hero-glow"></div>
+      <img src="img/maskot.png" alt="Maskot Nawasena" class="hero-mascot"
+           onerror="this.src=''; this.style.cssText='width:300px;height:300px;display:flex;align-items:center;justify-content:center;font-size:8rem;'" />
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item">
+      <div class="stat-number" id="stat-budaya">34+</div>
+      <div class="stat-label">Budaya Nusantara</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number" id="stat-ar">50+</div>
+      <div class="stat-label">Objek AR</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number" id="stat-pemain">2–6</div>
+      <div class="stat-label">Pemain</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number" id="stat-usia">8+</div>
+      <div class="stat-label">Usia Pemain</div>
+    </div>
+  </div>
+</div>
+
+<!-- TENTANG -->
+<section class="about" id="tentang">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-image-wrap">
+        <img src="img/logo.png" alt="Nawasena Gameboard"
+             style="background: rgba(201,168,76,0.05); padding: 40px;"
+             onerror="this.outerHTML='<div style=\'width:100%;aspect-ratio:1;background:rgba(201,168,76,0.05);border:1px solid rgba(201,168,76,0.3);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:5rem;\'>🎮</div>'" />
+        <div class="about-badge-float">
+          <span class="big">AR</span>
+          <span style="font-size:0.7rem;letter-spacing:1px;">POWERED</span>
+        </div>
+      </div>
+      <div>
+        <span class="section-tag">✦ Tentang Nawasena</span>
+        <h2 class="section-title" id="about-title">Warisan Budaya dalam Genggaman</h2>
+        <p class="section-desc" id="about-desc">
+          Nawasena adalah gameboard inovatif yang menggabungkan permainan papan tradisional dengan teknologi Augmented Reality modern. Setiap kartu dan bidak menyimpan cerita budaya Nusantara yang hidup melalui layar smartphone.
+        </p>
+        <div class="about-features">
+          <div class="feature-item">
+            <div class="feature-icon">🏛️</div>
+            <div class="feature-text">
+              <h4>34 Provinsi Indonesia</h4>
+              <p>Konten budaya dari seluruh penjuru Nusantara, dari Sabang sampai Merauke.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">📱</div>
+            <div class="feature-text">
+              <h4>Augmented Reality Interaktif</h4>
+              <p>Scan kartu untuk menampilkan animasi 3D tarian, pakaian adat, dan artefak budaya.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">🎯</div>
+            <div class="feature-text">
+              <h4>Edukatif & Menyenangkan</h4>
+              <p>Dirancang untuk semua usia, menggabungkan pembelajaran dengan keseruan bermain.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FITUR -->
+<section class="features" id="fitur">
+  <div class="section-inner">
+    <div style="text-align:center; margin-bottom: 0;">
+      <span class="section-tag">✦ Fitur Unggulan</span>
+      <h2 class="section-title">Teknologi Bertemu Tradisi</h2>
+      <p class="section-desc" style="margin: 0 auto;">Nawasena menghadirkan inovasi yang belum pernah ada sebelumnya dalam dunia permainan edukatif budaya Indonesia.</p>
+    </div>
+    <div class="features-grid" id="features-grid">
+      <div class="feature-card">
+        <div class="card-icon">🔮</div>
+        <h3 class="card-title">AR Marker Recognition</h3>
+        <p class="card-desc">Teknologi pengenalan marker canggih yang mengaktifkan konten 3D saat kartu dipindai menggunakan smartphone.</p>
+      </div>
+      <div class="feature-card">
+        <div class="card-icon">🎭</div>
+        <h3 class="card-title">Animasi Tari Tradisional</h3>
+        <p class="card-desc">Saksikan tarian Saman, Kecak, Reog, dan puluhan tarian daerah lainnya dalam format 3D yang memukau.</p>
+      </div>
+      <div class="feature-card">
+        <div class="card-icon">🗺️</div>
+        <h3 class="card-title">Peta Budaya Interaktif</h3>
+        <p class="card-desc">Jelajahi peta Nusantara interaktif yang menampilkan kekayaan budaya setiap daerah secara visual.</p>
+      </div>
+      <div class="feature-card">
+        <div class="card-icon">🏆</div>
+        <h3 class="card-title">Sistem Poin & Reward</h3>
+        <p class="card-desc">Kumpulkan poin budaya, buka konten eksklusif, dan bersaing dengan pemain lain dalam leaderboard.</p>
+      </div>
+      <div class="feature-card">
+        <div class="card-icon">📚</div>
+        <h3 class="card-title">Ensiklopedia Budaya</h3>
+        <p class="card-desc">Akses informasi mendalam tentang sejarah, makna, dan filosofi di balik setiap elemen budaya yang ditampilkan.</p>
+      </div>
+      <div class="feature-card">
+        <div class="card-icon">🎵</div>
+        <h3 class="card-title">Audio Gamelan & Musik Daerah</h3>
+        <p class="card-desc">Nikmati alunan musik tradisional autentik yang mengiringi setiap pengalaman bermain Nawasena.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERI -->
+<section class="gallery" id="galeri">
+  <div class="section-inner">
+    <span class="section-tag">✦ Galeri</span>
+    <h2 class="section-title">Lihat Nawasena Beraksi</h2>
+    <div class="gallery-grid" id="gallery-grid">
+      <div class="gallery-item">
+        <div class="gallery-placeholder">
+          <span class="icon">🎮</span>
+          <p>Gameboard Nawasena</p>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder">
+          <span class="icon">📱</span>
+          <p>AR Experience</p>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder">
+          <span class="icon">🎭</span>
+          <p>Animasi 3D Budaya</p>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder">
+          <span class="icon">🃏</span>
+          <p>Kartu Budaya</p>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder">
+          <span class="icon">🏛️</span>
+          <p>Konten Nusantara</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOMBA FIKSI -->
+<section class="lomba" id="lomba">
+  <div class="section-inner">
+    <div class="lomba-content">
+      <div>
+        <span class="section-tag">✦ Kompetisi</span>
+        <div class="lomba-badge">
+          🏆 FIKSI 2026
+        </div>
+        <h2 class="section-title" id="lomba-title">Festival Inovasi dan Kreativitas Siswa Indonesia</h2>
+        <p class="section-desc" id="lomba-desc">
+          Nawasena hadir sebagai inovasi unggulan dalam FIKSI 2026, membawa semangat pelestarian budaya melalui teknologi masa depan.
+        </p>
+        <div class="timeline" id="timeline">
+          <div class="timeline-item">
+            <div class="timeline-dot">1</div>
+            <div class="timeline-content">
+              <h4>Pendaftaran & Seleksi Awal</h4>
+              <p>Pengumpulan proposal dan dokumen inovasi</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot">2</div>
+            <div class="timeline-content">
+              <h4>Presentasi Regional</h4>
+              <p>Demo produk dan sesi tanya jawab juri</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot">3</div>
+            <div class="timeline-content">
+              <h4>Grand Final FIKSI 2026</h4>
+              <p>Kompetisi tingkat nasional dan pengumuman pemenang</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="lomba-card">
+        <div class="trophy">🏆</div>
+        <h3 id="team-name">Tim Nawasena</h3>
+        <p id="team-school">SMA / SMK Peserta FIKSI 2026</p>
+        <div class="team-list" id="team-list">
+          <div class="team-member">
+            <div class="team-avatar">A</div>
+            <div class="team-info">
+              <div class="name" id="member1-name">Anggota 1</div>
+              <div class="role" id="member1-role">Ketua Tim / Developer (Aliyan Ridho Pranajaya)</div>
+            </div>
+          </div>
+          <div class="team-member">
+            <div class="team-avatar">B</div>
+            <div class="team-info">
+              <div class="name" id="member2-name">Anggota 2</div>
+              <div class="role" id="member2-role">Designer / AR Developer (Noura Azhima Bilqits)</div>
+            </div>
+          </div>
+          <div class="team-member">
+            <div class="team-avatar">C</div>
+            <div class="team-info">
+              <div class="name" id="member3-name">Pembimbing</div>
+              <div class="role" id="member3-role">Guru</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KONTAK -->
+<section class="contact" id="kontak">
+  <div class="section-inner">
+    <span class="section-tag">✦ Hubungi Kami</span>
+    <h2 class="section-title">Mari Berkolaborasi</h2>
+    <div class="contact-grid">
+      <form class="contact-form" onsubmit="handleContact(event)">
+        <div class="form-group">
+          <label>Nama Lengkap</label>
+          <input type="text" placeholder="Masukkan nama Anda" required />
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="email@contoh.com" required />
+        </div>
+        <div class="form-group">
+          <label>Pesan</label>
+          <textarea placeholder="Tulis pesan Anda..."></textarea>
+        </div>
+        <button type="submit" class="btn-primary" style="width:fit-content;">
+          ✦ Kirim Pesan
+        </button>
+      </form>
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-icon">📧</div>
+          <div class="contact-detail">
+            <h4>Email</h4>
+            <p id="contact-email">nawasena.edugame@gmail.com</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📱</div>
+          <div class="contact-detail">
+            <h4>WhatsApp</h4>
+            <p id="contact-wa">+62 812-5244-7230</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🏫</div>
+          <div class="contact-detail">
+            <h4>Sekolah</h4>
+            <p id="contact-school">SMK Telkom Malang</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🌐</div>
+          <div class="contact-detail">
+            <h4>Instagram</h4>
+            <p id="contact-ig">@nawasena.edugame</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <img src="img/logo.png" alt="Nawasena" onerror="this.style.display='none'" />
+      <span>NAWASENA</span>
+    </div>
+    <p id="footer-text">© 2026 Nawasena · Gameboard AR Kebudayaan Indonesia · FIKSI 2026</p>
+    <p style="margin-top:8px; font-size:0.75rem;">
+      Dibuat dengan ❤️ untuk melestarikan budaya Nusantara
+    </p>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin – Nawasena Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body class="admin-body">
+
+<!-- LOGIN OVERLAY -->
+<div id="login-overlay" class="login-overlay">
+  <div class="login-card">
+    <div class="login-logo">
+      <img src="img/logo.png" alt="Nawasena" onerror="this.style.display='none'" />
+      <span>NAWASENA</span>
+    </div>
+    <h2 class="login-title">Admin Panel</h2>
+    <p class="login-sub">Masuk untuk mengelola konten landing page</p>
+    <form id="login-form" onsubmit="handleLogin(event)">
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" id="login-user" placeholder="admin" required autocomplete="username" />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="login-pass" placeholder="••••••••" required autocomplete="current-password" />
+      </div>
+      <div id="login-error" class="login-error" style="display:none;">Username atau password salah.</div>
+      <button type="submit" class="btn-primary" style="width:100%;justify-content:center;margin-top:8px;">
+        Masuk
+      </button>
+    </form>
+    <p style="text-align:center;margin-top:16px;font-size:0.75rem;color:var(--text-muted);">
+      Default: admin / nawasena2026
+    </p>
+    <a href="index.html" style="display:block;text-align:center;margin-top:16px;font-size:0.8rem;color:var(--text-muted);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='var(--gold-light)'" onmouseout="this.style.color='var(--text-muted)'">
+      ← Kembali ke Home
+    </a>
+  </div>
+</div>
+
+<!-- ADMIN LAYOUT -->
+<div id="admin-app" class="admin-app" style="display:none;">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <img src="img/logo.png" alt="Nawasena" onerror="this.style.display='none'" />
+      <div>
+        <div style="font-family:'Cinzel',serif;font-size:1rem;color:var(--gold-light);">NAWASENA</div>
+        <div style="font-size:0.7rem;color:var(--text-muted);">Admin Panel</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" data-tab="hero" onclick="switchTab('hero',this)">
+        <span>🏠</span> Hero Section
+      </a>
+      <a href="#" class="nav-item" data-tab="about" onclick="switchTab('about',this)">
+        <span>📖</span> Tentang
+      </a>
+      <a href="#" class="nav-item" data-tab="stats" onclick="switchTab('stats',this)">
+        <span>📊</span> Statistik
+      </a>
+      <a href="#" class="nav-item" data-tab="team" onclick="switchTab('team',this)">
+        <span>👥</span> Tim & FIKSI
+      </a>
+      <a href="#" class="nav-item" data-tab="contact" onclick="switchTab('contact',this)">
+        <span>📬</span> Kontak
+      </a>
+      <a href="#" class="nav-item" data-tab="gallery" onclick="switchTab('gallery',this)">
+        <span>🖼️</span> Galeri
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="index.html" target="_blank" class="btn-secondary" style="width:100%;justify-content:center;font-size:0.8rem;padding:10px;">
+        🌐 Lihat Landing Page
+      </a>
+      <button onclick="handleLogout()" class="logout-btn">
+        ⬅ Keluar
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="admin-main">
+    <div class="admin-header">
+      <div>
+        <h1 class="admin-title">Dashboard Admin</h1>
+        <p class="admin-sub">Kelola konten landing page Nawasena</p>
+      </div>
+      <div class="header-actions">
+        <button onclick="saveAll()" class="btn-primary">
+          💾 Simpan Semua
+        </button>
+        <button onclick="resetAll()" class="btn-secondary" style="font-size:0.85rem;">
+          ↺ Reset
+        </button>
+      </div>
+    </div>
+
+    <div id="save-toast" class="toast" style="display:none;">✓ Perubahan berhasil disimpan!</div>
+
+    <!-- TAB: HERO -->
+    <div id="tab-hero" class="tab-content active">
+      <div class="admin-card">
+        <h3 class="card-section-title">🏠 Hero Section</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Judul Utama (Nama Produk)</label>
+            <input type="text" id="f-heroTitle" placeholder="NAWASENA" />
+          </div>
+          <div class="form-group">
+            <label>Tagline</label>
+            <input type="text" id="f-heroTagline" placeholder="Jelajahi Budaya Nusantara" />
+          </div>
+          <div class="form-group">
+            <label>Subtitle</label>
+            <input type="text" id="f-heroSubtitle" placeholder="Gameboard Augmented Reality" />
+          </div>
+          <div class="form-group full">
+            <label>Deskripsi Hero</label>
+            <textarea id="f-heroDesc" rows="3" placeholder="Deskripsi singkat produk..."></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: ABOUT -->
+    <div id="tab-about" class="tab-content">
+      <div class="admin-card">
+        <h3 class="card-section-title">📖 Tentang Nawasena</h3>
+        <div class="form-grid">
+          <div class="form-group full">
+            <label>Judul Tentang</label>
+            <input type="text" id="f-aboutTitle" placeholder="Warisan Budaya dalam Genggaman" />
+          </div>
+          <div class="form-group full">
+            <label>Deskripsi Tentang</label>
+            <textarea id="f-aboutDesc" rows="4" placeholder="Deskripsi tentang produk..."></textarea>
+          </div>
+          <div class="form-group full">
+            <label>Teks Footer</label>
+            <input type="text" id="f-footerText" placeholder="© 2026 Nawasena · FIKSI 2026" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: STATS -->
+    <div id="tab-stats" class="tab-content">
+      <div class="admin-card">
+        <h3 class="card-section-title">📊 Statistik</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Budaya Nusantara</label>
+            <input type="text" id="f-statBudaya" placeholder="34+" />
+          </div>
+          <div class="form-group">
+            <label>Objek AR</label>
+            <input type="text" id="f-statAr" placeholder="50+" />
+          </div>
+          <div class="form-group">
+            <label>Jumlah Pemain</label>
+            <input type="text" id="f-statPemain" placeholder="2–6" />
+          </div>
+          <div class="form-group">
+            <label>Usia Pemain</label>
+            <input type="text" id="f-statUsia" placeholder="8+" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: TEAM -->
+    <div id="tab-team" class="tab-content">
+      <div class="admin-card">
+        <h3 class="card-section-title">👥 Tim & FIKSI 2026</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Nama Tim</label>
+            <input type="text" id="f-teamName" placeholder="Tim Nawasena" />
+          </div>
+          <div class="form-group">
+            <label>Nama Sekolah</label>
+            <input type="text" id="f-teamSchool" placeholder="SMA Negeri 1 ..." />
+          </div>
+          <div class="form-group full">
+            <label>Judul Lomba</label>
+            <input type="text" id="f-lombaTitle" placeholder="Festival Inovasi dan Kreativitas Siswa Indonesia" />
+          </div>
+          <div class="form-group full">
+            <label>Deskripsi Lomba</label>
+            <textarea id="f-lombaDesc" rows="3" placeholder="Deskripsi keikutsertaan di FIKSI 2026..."></textarea>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <h4 style="color:var(--gold-light);margin-bottom:16px;">Anggota Tim</h4>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Nama Anggota 1</label>
+            <input type="text" id="f-member1Name" placeholder="Nama lengkap" />
+          </div>
+          <div class="form-group">
+            <label>Peran Anggota 1</label>
+            <input type="text" id="f-member1Role" placeholder="Ketua Tim / Developer" />
+          </div>
+          <div class="form-group">
+            <label>Nama Anggota 2</label>
+            <input type="text" id="f-member2Name" placeholder="Nama lengkap" />
+          </div>
+          <div class="form-group">
+            <label>Peran Anggota 2</label>
+            <input type="text" id="f-member2Role" placeholder="Designer / AR Developer" />
+          </div>
+          <div class="form-group">
+            <label>Nama Anggota 3</label>
+            <input type="text" id="f-member3Name" placeholder="Nama lengkap" />
+          </div>
+          <div class="form-group">
+            <label>Peran Anggota 3</label>
+            <input type="text" id="f-member3Role" placeholder="Riset Budaya / Content" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: CONTACT -->
+    <div id="tab-contact" class="tab-content">
+      <div class="admin-card">
+        <h3 class="card-section-title">📬 Informasi Kontak</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="f-contactEmail" placeholder="nawasena@email.com" />
+          </div>
+          <div class="form-group">
+            <label>WhatsApp</label>
+            <input type="text" id="f-contactWa" placeholder="+62 xxx-xxxx-xxxx" />
+          </div>
+          <div class="form-group">
+            <label>Nama Sekolah & Kota</label>
+            <input type="text" id="f-contactSchool" placeholder="SMA Negeri 1, Kota" />
+          </div>
+          <div class="form-group">
+            <label>Instagram</label>
+            <input type="text" id="f-contactIg" placeholder="@nawasena.id" />
+          </div>
+        </div>
+      </div>
+      <div class="admin-card" style="margin-top:24px;">
+        <h3 class="card-section-title">🔐 Ubah Password Admin</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Password Baru</label>
+            <input type="password" id="f-newPass" placeholder="Password baru" />
+          </div>
+          <div class="form-group">
+            <label>Konfirmasi Password</label>
+            <input type="password" id="f-confirmPass" placeholder="Ulangi password" />
+          </div>
+        </div>
+        <button onclick="changePassword()" class="btn-secondary" style="margin-top:8px;font-size:0.85rem;">
+          🔐 Ubah Password
+        </button>
+        <div id="pass-msg" style="margin-top:8px;font-size:0.8rem;display:none;"></div>
+      </div>
+    </div>
+
+    <!-- TAB: GALLERY -->
+    <div id="tab-gallery" class="tab-content">
+      <div class="admin-card">
+        <h3 class="card-section-title">🖼️ Galeri – URL Gambar</h3>
+        <p style="color:var(--text-muted);font-size:0.85rem;margin-bottom:20px;">
+          Masukkan URL gambar untuk ditampilkan di galeri landing page. Kosongkan untuk menggunakan placeholder.
+        </p>
+        <div class="form-grid">
+          <div class="form-group full">
+            <label>Gambar 1 (Banner Utama)</label>
+            <input type="url" id="f-gallery1" placeholder="https://..." />
+          </div>
+          <div class="form-group">
+            <label>Gambar 2</label>
+            <input type="url" id="f-gallery2" placeholder="https://..." />
+          </div>
+          <div class="form-group">
+            <label>Gambar 3</label>
+            <input type="url" id="f-gallery3" placeholder="https://..." />
+          </div>
+          <div class="form-group">
+            <label>Gambar 4</label>
+            <input type="url" id="f-gallery4" placeholder="https://..." />
+          </div>
+          <div class="form-group">
+            <label>Gambar 5</label>
+            <input type="url" id="f-gallery5" placeholder="https://..." />
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>
